@@ -1,4 +1,3 @@
-# Git Workflow V2
 Reference: https://nvie.com/posts/a-successful-git-branching-model/
 
 ### .gitconfig (optional)
