@@ -64,12 +64,12 @@ Optional (if you have too many commits on your feature branch)
 6. Test to make sure your feature is still working
 7. ```git push origin feature-my-new-feature```
 
-#### Creating a Pull-Request
+### Creating a Pull-Request
 
 1. Locate your feature branch in the **Branches** tab in your GitHub repo.
 2. Click **Create Pull Request** and leave a short description of the feature you finished.
 
-#### Responding to a Change Request
+### Responding to a Change Request
 
 To update your pull request with changes, simply continue making commits in your feature branch. 
 
@@ -77,7 +77,7 @@ To update your pull request with changes, simply continue making commits in your
 - When your branch has been merged, remove your local feature branch
 ```git branch -d local-feature-branch```
 
-#### Solving Pull-Request Conflicts
+### Solving Pull-Request Conflicts
 
 1. [Get the latest `develop` branch](#getting-the-latest-develop-branch)
 
