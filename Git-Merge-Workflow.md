@@ -35,8 +35,36 @@ You can save a few keystrokes now by using `git co -b` instead of `git checkout 
 2. ```git checkout -b [your initials]-feature-my-new-feature```
 3. Make commits...
 
+### Prepare for a Pull-Request
 
-### Squashing Commits
+1. Commit all your work into your feature branch (`git status` should show no modifications)
+2. [Squash your commits (Optional)](#squashing-commits)
+3. [Get the latest `develop` branch](#getting-the-latest-develop-branch)
+4. ```git checkout feature-my-new-feature```
+5. ```git merge --no-ff develop``` (this merges new commits from `develop` into `feature-my-new-feature`)
+   - Solve any conflicts, 
+      - use ```git add <conflicted-file>``` to mark conflict resolved
+      - use ```git commit``` to continue with the merge
+6. Test to make sure your feature is still working
+7. ```git push origin feature-my-new-feature```
+
+### If you need `feature-someone-else-super-feature` and it's not merged to `develop` yet...
+
+1. Commit all your work into your feature branch (`git status` should show no modifications)
+2. `git fetch origin feature-someone-else-super-feature`
+3. `git merge --no-ff feature-someone-else-super-feature`
+   - resolve any conflicts
+4. Test to make sure your feature is still working
+
+**If something doesn't work as intended and you want to bail**
+- If the merge hasn't committed yet, you can do `git merge --abort`
+- If you have already merged
+   - use `git log --oneline` to identify the hash of the commit before the merge commit
+   - make sure you are on your own `feature-my-new-feature` branch
+   - make sure there's nothing not committed (`git status`)
+   - `git reset --hard <commit you want>` 
+
+### Squashing Commits (Optional)
 
 Optional (if you have too many commits on your feature branch)
 
@@ -51,18 +79,6 @@ Optional (if you have too many commits on your feature branch)
    - Add a commit message at the top of the file (no ```#``` in front).
    - Save and exit the VIM editor.
 
-### Prepare for a Pull-Request
-
-1. Commit all your work into your feature branch (`git status` should show no modifications)
-2. [Squash your commits (Optional)](#squashing-commits)
-3. [Get the latest `develop` branch](#getting-the-latest-develop-branch)
-4. ```git checkout feature-my-new-feature```
-5. ```git merge --no-ff develop``` (this merges new commits from `develop` into `feature-my-new-feature`)
-  - Solve any conflicts, 
-    - use ```git add <conflicted-file>``` to mark conflict resolved
-    - use ```git commit``` to continue with the merge
-6. Test to make sure your feature is still working
-7. ```git push origin feature-my-new-feature```
 
 ### Creating a Pull-Request
 
